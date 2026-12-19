@@ -4,6 +4,7 @@ import remarkGfm from 'remark-gfm'
 import { ArrowLeft, Clock } from 'lucide-react'
 import { SEO } from '../components/ui/SEO'
 import { Tag } from '../components/ui/Tag'
+import { Reveal } from '../components/ui/Reveal'
 import { LinkedinIcon, XIcon } from '../components/ui/BrandIcons'
 import { getPostBySlug, getRelatedPosts } from '../lib/markdown'
 import { site } from '../config/site'
@@ -25,7 +26,7 @@ export function BlogPost() {
 
       <Link
         to="/blog"
-        className="mb-6 inline-flex items-center gap-1 text-sm font-medium text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400"
+        className="mb-6 inline-flex items-center gap-1 text-sm font-medium text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
       >
         <ArrowLeft size={16} /> Back to Blog
       </Link>
@@ -38,11 +39,15 @@ export function BlogPost() {
         </span>
       </div>
 
-      <h1 className="text-3xl font-bold text-slate-900 sm:text-4xl dark:text-white">{post.title}</h1>
+      <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        {post.title}
+      </h1>
 
-      <div className="prose prose-slate mt-8 max-w-none dark:prose-invert prose-a:text-blue-600 dark:prose-a:text-blue-400">
-        <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
-      </div>
+      <Reveal>
+        <div className="prose prose-slate mt-8 max-w-none dark:prose-invert prose-a:text-indigo-600 dark:prose-a:text-indigo-400">
+          <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
+        </div>
+      </Reveal>
 
       <div className="mt-10 flex items-center gap-4 border-t border-slate-200 pt-6 dark:border-slate-800">
         <span className="text-sm font-medium text-slate-600 dark:text-slate-300">Share:</span>
@@ -51,7 +56,7 @@ export function BlogPost() {
           target="_blank"
           rel="noreferrer noopener"
           aria-label="Share on LinkedIn"
-          className="text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400"
+          className="text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
         >
           <LinkedinIcon size={20} />
         </a>
@@ -60,7 +65,7 @@ export function BlogPost() {
           target="_blank"
           rel="noreferrer noopener"
           aria-label="Share on Twitter/X"
-          className="text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400"
+          className="text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400"
         >
           <XIcon size={20} />
         </a>
@@ -74,7 +79,7 @@ export function BlogPost() {
               <li key={item.slug}>
                 <Link
                   to={`/blog/${item.slug}`}
-                  className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+                  className="font-medium text-indigo-600 hover:underline dark:text-indigo-400"
                 >
                   {item.title}
                 </Link>

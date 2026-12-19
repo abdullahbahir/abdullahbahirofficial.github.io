@@ -2,17 +2,21 @@ interface SectionHeadingProps {
   eyebrow?: string
   title: string
   description?: string
+  centered?: boolean
 }
 
-export function SectionHeading({ eyebrow, title, description }: SectionHeadingProps) {
+export function SectionHeading({ eyebrow, title, description, centered = false }: SectionHeadingProps) {
   return (
-    <div className="mb-10 max-w-2xl">
+    <div className={`mb-10 max-w-2xl ${centered ? 'mx-auto text-center' : ''}`}>
       {eyebrow && (
-        <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
-          {eyebrow}
-        </p>
+        <div className={`mb-3 flex items-center gap-2 ${centered ? 'justify-center' : ''}`}>
+          <span className="bg-gradient-brand h-1.5 w-6 rounded-full" />
+          <p className="text-sm font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+            {eyebrow}
+          </p>
+        </div>
       )}
-      <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+      <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
         {title}
       </h2>
       {description && (

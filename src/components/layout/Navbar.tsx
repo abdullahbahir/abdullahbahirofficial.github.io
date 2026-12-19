@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { ThemeToggle } from './ThemeToggle'
@@ -18,20 +18,40 @@ const navLinks = [
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+    `rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
       isActive
-        ? 'text-blue-600 dark:text-blue-400'
-        : 'text-slate-700 hover:text-blue-600 dark:text-slate-200 dark:hover:text-blue-400'
+        ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300'
+        : 'text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400'
     }`
 
+  const initials = site.name
+    .split(' ')
+    .map((part) => part[0])
+    .join('')
+
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-950/80">
+    <header
+      className={`sticky top-0 z-50 border-b bg-white/80 backdrop-blur-md transition-shadow dark:bg-slate-950/80 ${
+        scrolled ? 'border-slate-200 shadow-sm dark:border-slate-800' : 'border-transparent'
+      }`}
+    >
       <nav className="mx-auto max-w-6xl px-4 py-3 sm:px-6" aria-label="Primary">
         <div className="flex items-center justify-between">
-          <NavLink to="/" className="text-lg font-bold text-slate-900 dark:text-white">
-            {site.name}
+          <NavLink to="/" className="flex items-center gap-2.5">
+            <span className="bg-gradient-brand flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold text-white shadow-sm">
+              {initials}
+            </span>
+            <span className="text-base font-bold text-slate-900 dark:text-white">{site.name}</span>
           </NavLink>
 
           <div className="hidden items-center gap-1 lg:flex">
@@ -68,7 +88,13 @@ export function Navbar() {
                   to={link.to}
                   end={link.end}
                   onClick={() => setOpen(false)}
-                  className={linkClass}
+                  className={({ isActive }) =>
+                    `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                      isActive
+                        ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300'
+                        : 'text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400'
+                    }`
+                  }
                 >
                   {link.label}
                 </NavLink>

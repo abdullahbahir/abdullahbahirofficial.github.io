@@ -3,6 +3,8 @@ import { useState } from 'react'
 import { SEO } from '../components/ui/SEO'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { Card } from '../components/ui/Card'
+import { Button } from '../components/ui/Button'
+import { Reveal } from '../components/ui/Reveal'
 import { GithubIcon, LinkedinIcon } from '../components/ui/BrandIcons'
 import { site } from '../config/site'
 
@@ -24,60 +26,48 @@ export function Contact() {
     setTimeout(() => setCopied(false), 2000)
   }
 
+  const contactItems = [
+    { href: `mailto:${site.email}`, icon: Mail, label: 'Email', value: site.email, external: false },
+    { href: site.linkedinUrl, icon: LinkedinIcon, label: 'LinkedIn', value: 'View profile', external: true },
+    { href: site.githubUrl, icon: GithubIcon, label: 'GitHub', value: 'View profile', external: true },
+    { href: site.resumePath, icon: Download, label: 'Resume', value: 'Download PDF', external: false, download: true },
+  ]
+
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
       <SEO title="Contact" description="Get in touch with Abdullah Bahir." />
-      <SectionHeading eyebrow="Let's connect" title="Resume & Contact" />
+      <Reveal>
+        <SectionHeading eyebrow="Let's connect" title="Resume & Contact" />
+      </Reveal>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <a href={`mailto:${site.email}`} className="block">
-          <Card className="flex h-full items-center gap-4">
-            <Mail size={22} className="text-blue-600 dark:text-blue-400" />
-            <div>
-              <p className="font-semibold text-slate-900 dark:text-white">Email</p>
-              <p className="text-sm text-slate-600 dark:text-slate-300">{site.email}</p>
-            </div>
-          </Card>
-        </a>
-
-        <a href={site.linkedinUrl} target="_blank" rel="noreferrer noopener" className="block">
-          <Card className="flex h-full items-center gap-4">
-            <LinkedinIcon size={22} className="text-blue-600 dark:text-blue-400" />
-            <div>
-              <p className="font-semibold text-slate-900 dark:text-white">LinkedIn</p>
-              <p className="text-sm text-slate-600 dark:text-slate-300">View profile</p>
-            </div>
-          </Card>
-        </a>
-
-        <a href={site.githubUrl} target="_blank" rel="noreferrer noopener" className="block">
-          <Card className="flex h-full items-center gap-4">
-            <GithubIcon size={22} className="text-blue-600 dark:text-blue-400" />
-            <div>
-              <p className="font-semibold text-slate-900 dark:text-white">GitHub</p>
-              <p className="text-sm text-slate-600 dark:text-slate-300">View profile</p>
-            </div>
-          </Card>
-        </a>
-
-        <a href={site.resumePath} download className="block">
-          <Card className="flex h-full items-center gap-4">
-            <Download size={22} className="text-blue-600 dark:text-blue-400" />
-            <div>
-              <p className="font-semibold text-slate-900 dark:text-white">Resume</p>
-              <p className="text-sm text-slate-600 dark:text-slate-300">Download PDF</p>
-            </div>
-          </Card>
-        </a>
+        {contactItems.map((item, i) => (
+          <Reveal key={item.label} delay={i * 60}>
+            <a
+              href={item.href}
+              {...(item.external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
+              {...(item.download ? { download: true } : {})}
+              className="block"
+            >
+              <Card className="flex h-full items-center gap-4">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400">
+                  <item.icon size={20} />
+                </span>
+                <div>
+                  <p className="font-semibold text-slate-900 dark:text-white">{item.label}</p>
+                  <p className="text-sm text-slate-600 dark:text-slate-300">{item.value}</p>
+                </div>
+              </Card>
+            </a>
+          </Reveal>
+        ))}
       </div>
 
-      <button
-        type="button"
-        onClick={handleShare}
-        className="mt-6 inline-flex items-center gap-2 rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-800"
-      >
-        <Share2 size={16} /> {copied ? 'Link copied!' : 'Share this website'}
-      </button>
+      <div className="mt-8">
+        <Button variant="secondary" onClick={handleShare}>
+          <Share2 size={16} /> {copied ? 'Link copied!' : 'Share this website'}
+        </Button>
+      </div>
     </div>
   )
 }
