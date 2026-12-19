@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // Overridden to '/abdullahbahirofficial.github.io/' in CI (see
+  // Overridden to '/official/' in CI (see
   // .github/workflows/deploy.yml) since this project deploys as a GitHub
   // Pages *project* site, not a username.github.io root site. Local dev,
   // build, preview, and tests all run at the root path.

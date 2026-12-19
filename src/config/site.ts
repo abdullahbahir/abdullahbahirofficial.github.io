@@ -15,7 +15,7 @@ export const site = {
   linkedinUrl: 'https://www.linkedin.com/in/REPLACE_ME',
   githubUrl: 'https://github.com/REPLACE_ME',
   githubUsername: 'abdullahbahir',
-  siteUrl: 'https://abdullahbahir.github.io/abdullahbahirofficial.github.io',
+  siteUrl: 'https://abdullahbahir.github.io/official',
 
   resumePath: publicPath('/resume-placeholder.pdf'),
   profilePhoto: publicPath('/profile-placeholder.png'),

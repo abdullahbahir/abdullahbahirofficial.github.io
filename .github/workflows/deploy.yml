@@ -68,7 +68,7 @@ jobs:
           # This repo is a GitHub Pages *project* site (abdullahbahir.github.io
           # already hosts a different, unrelated site), so assets must be
           # served from this subpath rather than the domain root.
-          VITE_BASE_PATH: /abdullahbahirofficial.github.io/
+          VITE_BASE_PATH: /official/
 
       - name: Upload build artifact
         uses: actions/upload-pages-artifact@v3
