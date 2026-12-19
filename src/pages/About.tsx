@@ -28,8 +28,8 @@ export function About() {
           <div className="absolute -ml-[29px] mt-1 h-3 w-3 rounded-full bg-blue-600" />
           <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Career</h3>
           <p className="mt-1 text-slate-600 dark:text-slate-300">
-            Currently an Associate Software Engineer at JPMorgan Chase &amp; Co., previously a Test
-            Automation Engineer at Comerica Bank. Full history on the{' '}
+            Currently an Associate Software Engineer, previously a Test Automation Engineer. Full
+            history on the{' '}
             <a href="/experience" className="text-blue-600 hover:underline dark:text-blue-400">Experience page</a>.
           </p>
         </div>

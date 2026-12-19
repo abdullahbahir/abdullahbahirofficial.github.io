@@ -1,6 +1,5 @@
 export interface ExperienceEntry {
   id: string
-  company: string
   position: string
   startDate: string
   endDate: string
@@ -10,8 +9,7 @@ export interface ExperienceEntry {
 
 export const experience: ExperienceEntry[] = [
   {
-    id: 'jpmorgan',
-    company: 'JPMorgan Chase & Co.',
+    id: 'current-role',
     position: 'Associate Software Engineer',
     startDate: 'July 2023',
     endDate: 'Present',
@@ -32,8 +30,7 @@ export const experience: ExperienceEntry[] = [
     ],
   },
   {
-    id: 'comerica',
-    company: 'Comerica Bank',
+    id: 'previous-role',
     position: 'Test Automation Engineer',
     startDate: 'June 2020',
     endDate: 'June 2023',

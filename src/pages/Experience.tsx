@@ -21,10 +21,7 @@ export function Experience() {
                 <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
                   <Briefcase size={20} />
                 </span>
-                <div>
-                  <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{job.position}</h3>
-                  <p className="text-slate-600 dark:text-slate-300">{job.company}</p>
-                </div>
+                <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{job.position}</h3>
               </div>
               <span className="text-sm font-medium text-slate-500 dark:text-slate-400">
                 {job.startDate} – {job.endDate}
