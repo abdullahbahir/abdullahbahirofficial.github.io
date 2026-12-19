@@ -4,7 +4,15 @@ A public, mobile-responsive portfolio website for Abdullah Bahir, Software Engin
 Built with React, TypeScript, Vite, and Tailwind CSS, and deployed free on GitHub
 Pages via GitHub Actions. No backend or database is required.
 
-Live site (once deployed): **https://abdullahbahir.github.io**
+Live site (once deployed): **https://abdullahbahir.github.io/abdullahbahirofficial.github.io/**
+
+> **Why a subpath, not the root domain?** `abdullahbahir.github.io` (the
+> `<username>.github.io` root repo) already hosts a different, unrelated live
+> site. This portfolio is deployed instead from the `abdullahbahirofficial.github.io`
+> repository as a GitHub Pages *project* site, which GitHub serves at
+> `https://abdullahbahir.github.io/abdullahbahirofficial.github.io/`. If the
+> root repo is ever freed up or you deploy under a different account, see
+> "Deploying at a domain root instead" below.
 
 ## Tech stack
 
@@ -93,19 +101,22 @@ public/                            Static assets served as-is (favicon, resume, 
 ## Deployment (GitHub Pages)
 
 This repo is set up to deploy automatically from the `main` branch using GitHub
-Actions and the official GitHub Pages deployment action.
+Actions and the official GitHub Pages deployment action, as a **project site**
+served under `https://abdullahbahir.github.io/abdullahbahirofficial.github.io/`.
 
-1. Create a **public** GitHub repository named `<your-username>.github.io`.
-2. Push this project to that repository's `main` branch.
-3. In the repository settings, go to **Settings → Pages** and set the source to
-   **GitHub Actions**.
-4. Push to `main` (or merge a PR into it). The `.github/workflows/deploy.yml`
+1. Push this project to the `abdullahbahirofficial.github.io` repository's
+   `main` branch.
+2. In that repository's settings, go to **Settings → Pages** and set the
+   source to **GitHub Actions**.
+3. Push to `main` (or merge a PR into it). The `.github/workflows/deploy.yml`
    workflow will:
    - Install dependencies
-   - Run the full Playwright test suite (build included)
-   - Build the production bundle
+   - Run the full Playwright test suite (build included, using the local root
+     base path)
+   - Build the production bundle with `VITE_BASE_PATH=/abdullahbahirofficial.github.io/`
+     so all assets and routes resolve under that subpath
    - Deploy it to GitHub Pages over HTTPS
-5. On pull requests, the same workflow runs tests and a production build
+4. On pull requests, the same workflow runs tests and a production build
    (without deploying) so broken changes are caught before merge.
 
 The site is served over HTTPS automatically by GitHub Pages. Client-side routes
@@ -113,13 +124,23 @@ The site is served over HTTPS automatically by GitHub Pages. Client-side routes
 the `public/404.html` SPA redirect, so deep links and browser refreshes never
 produce a broken page.
 
-### Using a different GitHub username
+### Deploying at a domain root instead
 
-If you deploy under a different username, update:
+If `abdullahbahir.github.io` (the `<username>.github.io` root repo) ever becomes
+available for this portfolio, or you deploy under a different account, switch
+back to root hosting by:
 
-- `githubUsername` and `siteUrl` in `src/config/site.ts`
-- The canonical/OG URLs in `index.html`
-- The URLs in `public/robots.txt` and `public/sitemap.xml`
+- Pushing to a repo named exactly `<your-username>.github.io`
+- Removing `VITE_BASE_PATH` from `.github/workflows/deploy.yml` (or setting it
+  to `/`) so the build uses Vite's default root base
+- Updating `siteUrl` in `src/config/site.ts` to the root URL
+- Updating the canonical/OG URLs in `index.html` and the URLs in
+  `public/robots.txt` and `public/sitemap.xml` to drop the
+  `/abdullahbahirofficial.github.io` segment
+- Setting `pathSegmentsToKeep = 0` in `public/404.html`
+
+Local dev, build, preview, and tests always run at the root path regardless of
+where you deploy — only the CI build sets `VITE_BASE_PATH`.
 
 ## Testing
 

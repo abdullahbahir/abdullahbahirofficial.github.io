@@ -1,3 +1,5 @@
+import { publicPath } from '../lib/paths'
+
 export type ProjectCategory =
   | 'Java Applications'
   | 'Spring Boot Applications'
@@ -35,7 +37,7 @@ export const projects: Project[] = [
       'PLACEHOLDER — Replace with a real description of a reusable Java-based UI and API automation framework built with Playwright/Selenium, TestNG, and CI integration.',
     category: 'Automation Frameworks',
     technologies: ['Java', 'Playwright', 'Selenium', 'TestNG', 'Maven'],
-    image: '/projects/automation-framework.png',
+    image: publicPath('/projects/automation-framework.png'),
     githubUrl: 'https://github.com/REPLACE_ME',
     featured: true,
   },
@@ -46,7 +48,7 @@ export const projects: Project[] = [
       'PLACEHOLDER — Replace with a real description of a Spring Boot backend service exposing REST APIs, including the problem it solves and key design decisions.',
     category: 'Spring Boot Applications',
     technologies: ['Java', 'Spring Boot', 'REST APIs', 'MySQL'],
-    image: '/projects/spring-boot-service.png',
+    image: publicPath('/projects/spring-boot-service.png'),
     githubUrl: 'https://github.com/REPLACE_ME',
     featured: true,
   },
@@ -57,7 +59,7 @@ export const projects: Project[] = [
       'PLACEHOLDER — Replace with a real description of a React + TypeScript dashboard or UI project, including features and technical highlights.',
     category: 'React Applications',
     technologies: ['React', 'TypeScript', 'Tailwind CSS'],
-    image: '/projects/react-dashboard.png',
+    image: publicPath('/projects/react-dashboard.png'),
     githubUrl: 'https://github.com/REPLACE_ME',
     featured: true,
   },
@@ -68,7 +70,7 @@ export const projects: Project[] = [
       'PLACEHOLDER — Replace with a real description of an end-to-end application combining a React frontend with a Java/Spring Boot backend.',
     category: 'Full-Stack Applications',
     technologies: ['React', 'Spring Boot', 'REST APIs', 'SQL'],
-    image: '/projects/fullstack-app.png',
+    image: publicPath('/projects/fullstack-app.png'),
     githubUrl: 'https://github.com/REPLACE_ME',
     featured: false,
   },
@@ -79,7 +81,7 @@ export const projects: Project[] = [
       'PLACEHOLDER — Replace with a real description of an API testing project using Rest Assured, Postman, or Karate, including coverage and validation strategy.',
     category: 'API Development',
     technologies: ['Rest Assured', 'Postman', 'Karate', 'Java'],
-    image: '/projects/api-testing-suite.png',
+    image: publicPath('/projects/api-testing-suite.png'),
     githubUrl: 'https://github.com/REPLACE_ME',
     featured: false,
   },
@@ -90,7 +92,7 @@ export const projects: Project[] = [
       'PLACEHOLDER — Replace with a real description of a CI/CD pipeline built with Jenkins or GitHub Actions, including build, test, and deployment stages.',
     category: 'DevOps Projects',
     technologies: ['Jenkins', 'GitHub Actions', 'Maven'],
-    image: '/projects/cicd-pipeline.png',
+    image: publicPath('/projects/cicd-pipeline.png'),
     githubUrl: 'https://github.com/REPLACE_ME',
     featured: false,
   },
@@ -101,7 +103,7 @@ export const projects: Project[] = [
       'PLACEHOLDER — Replace with a real description of a core Java application demonstrating object-oriented design and problem solving.',
     category: 'Java Applications',
     technologies: ['Java'],
-    image: '/projects/java-console-app.png',
+    image: publicPath('/projects/java-console-app.png'),
     githubUrl: 'https://github.com/REPLACE_ME',
     featured: false,
   },
