@@ -5,21 +5,21 @@ test('projects page search filters results', async ({ page }) => {
   const cardsBefore = await page.locator('h3').count()
   expect(cardsBefore).toBeGreaterThan(0)
 
-  await page.getByRole('searchbox', { name: 'Search projects' }).fill('react dashboard')
-  await expect(page.getByText('React Dashboard Application')).toBeVisible()
-  await expect(page.getByText('Spring Boot REST Service')).toHaveCount(0)
+  await page.getByRole('searchbox', { name: 'Search projects' }).fill('rahafood')
+  await expect(page.getByText('RahaFood – Food Ordering Platform')).toBeVisible()
+  await expect(page.getByText('Afghan Bazar – Online Marketplace')).toHaveCount(0)
 })
 
 test('projects page category filter narrows results', async ({ page }) => {
   await page.goto('/projects')
-  await page.getByRole('combobox', { name: 'Filter by category' }).selectOption('DevOps Projects')
-  await expect(page.getByText('CI/CD Pipeline Setup')).toBeVisible()
-  await expect(page.getByText('Java Console Application')).toHaveCount(0)
+  await page.getByRole('combobox', { name: 'Filter by category' }).selectOption('Automation Frameworks')
+  await expect(page.getByText('KarateFramework – API Automation Framework')).toBeVisible()
+  await expect(page.getByText('Maskan – Property Management Platform')).toHaveCount(0)
 })
 
-test('project detail page shows source link', async ({ page }) => {
+test('project detail page shows private repository notice', async ({ page }) => {
   await page.goto('/projects')
-  await page.getByRole('link', { name: 'React Dashboard Application', exact: true }).click()
-  await expect(page).toHaveURL(/\/projects\/react-dashboard$/)
-  await expect(page.getByRole('link', { name: /View Source on GitHub/i })).toBeVisible()
+  await page.getByRole('link', { name: 'Afghan Bazar – Online Marketplace', exact: true }).click()
+  await expect(page).toHaveURL(/\/projects\/afghan-bazar$/)
+  await expect(page.getByText('Private repository')).toBeVisible()
 })

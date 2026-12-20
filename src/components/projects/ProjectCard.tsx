@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink, Lock } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { Project } from '../../data/projects'
 import { Tag } from '../ui/Tag'
@@ -36,14 +36,20 @@ export function ProjectCard({ project }: { project: Project }) {
           ))}
         </div>
         <div className="mt-auto flex items-center gap-4 pt-2 text-sm font-medium">
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="inline-flex items-center gap-1 text-slate-700 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
-          >
-            <GithubIcon size={16} /> Code
-          </a>
+          {project.githubUrl ? (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="inline-flex items-center gap-1 text-slate-700 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
+            >
+              <GithubIcon size={16} /> Code
+            </a>
+          ) : (
+            <span className="inline-flex items-center gap-1 text-slate-400 dark:text-slate-500">
+              <Lock size={16} /> Private
+            </span>
+          )}
           {project.liveUrl && (
             <a
               href={project.liveUrl}

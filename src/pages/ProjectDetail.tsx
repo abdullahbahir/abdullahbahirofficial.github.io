@@ -1,5 +1,5 @@
 import { useParams, Link, Navigate } from 'react-router-dom'
-import { ArrowLeft, ExternalLink } from 'lucide-react'
+import { ArrowLeft, ExternalLink, Lock } from 'lucide-react'
 import { SEO } from '../components/ui/SEO'
 import { Tag } from '../components/ui/Tag'
 import { Button } from '../components/ui/Button'
@@ -48,10 +48,16 @@ export function ProjectDetail() {
           ))}
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-4">
-          <Button variant="secondary" href={project.githubUrl} target="_blank" rel="noreferrer noopener">
-            <GithubIcon size={16} /> View Source on GitHub
-          </Button>
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          {project.githubUrl ? (
+            <Button variant="secondary" href={project.githubUrl} target="_blank" rel="noreferrer noopener">
+              <GithubIcon size={16} /> View Source on GitHub
+            </Button>
+          ) : (
+            <span className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400">
+              <Lock size={16} /> Private repository
+            </span>
+          )}
           {project.liveUrl && (
             <Button variant="primary" href={project.liveUrl} target="_blank" rel="noreferrer noopener">
               <ExternalLink size={16} /> Live Demo

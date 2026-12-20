@@ -29,25 +29,4 @@ export const experience: ExperienceEntry[] = [
       'Collaborate within Agile teams and contribute to CI/CD delivery pipelines.',
     ],
   },
-  {
-    id: 'previous-role',
-    position: 'Test Automation Engineer',
-    startDate: 'June 2020',
-    endDate: 'June 2023',
-    technologies: [
-      'Java',
-      'Selenium',
-      'Cucumber',
-      'TestNG',
-      'Maven',
-      'Jenkins',
-      'SQL',
-    ],
-    highlights: [
-      'Built and maintained automated test suites using Java and Selenium.',
-      'Implemented behavior-driven test scenarios with Cucumber and TestNG.',
-      'Managed build and dependency workflows with Maven and Jenkins CI pipelines.',
-      'Performed API testing and SQL-based data validation to ensure data integrity.',
-    ],
-  },
 ]

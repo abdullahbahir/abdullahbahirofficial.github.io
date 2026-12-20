@@ -16,95 +16,90 @@ export interface Project {
   category: ProjectCategory
   technologies: string[]
   image: string
-  githubUrl: string
+  githubUrl?: string
   liveUrl?: string
   featured: boolean
 }
 
-/**
- * PLACEHOLDER PROJECTS.
- * Abdullah did not supply real project details or screenshots yet.
- * Replace the fields below (description, technologies, image,
- * githubUrl, liveUrl) with real project information. Add new entries
- * to this array to publish additional projects — no other files need
- * to change (US-022).
- */
 export const projects: Project[] = [
   {
-    id: 'automation-framework',
-    title: 'Reusable Test Automation Framework',
+    id: 'afghan-bazar',
+    title: 'Afghan Bazar – Online Marketplace',
     description:
-      'PLACEHOLDER — Replace with a real description of a reusable Java-based UI and API automation framework built with Playwright/Selenium, TestNG, and CI integration.',
-    category: 'Automation Frameworks',
-    technologies: ['Java', 'Playwright', 'Selenium', 'TestNG', 'Maven'],
-    image: publicPath('/projects/automation-framework.png'),
-    githubUrl: 'https://github.com/REPLACE_ME',
-    featured: true,
-  },
-  {
-    id: 'spring-boot-service',
-    title: 'Spring Boot REST Service',
-    description:
-      'PLACEHOLDER — Replace with a real description of a Spring Boot backend service exposing REST APIs, including the problem it solves and key design decisions.',
-    category: 'Spring Boot Applications',
-    technologies: ['Java', 'Spring Boot', 'REST APIs', 'MySQL'],
-    image: publicPath('/projects/spring-boot-service.png'),
-    githubUrl: 'https://github.com/REPLACE_ME',
-    featured: true,
-  },
-  {
-    id: 'react-dashboard',
-    title: 'React Dashboard Application',
-    description:
-      'PLACEHOLDER — Replace with a real description of a React + TypeScript dashboard or UI project, including features and technical highlights.',
-    category: 'React Applications',
-    technologies: ['React', 'TypeScript', 'Tailwind CSS'],
-    image: publicPath('/projects/react-dashboard.png'),
-    githubUrl: 'https://github.com/REPLACE_ME',
-    featured: true,
-  },
-  {
-    id: 'fullstack-app',
-    title: 'Full-Stack Web Application',
-    description:
-      'PLACEHOLDER — Replace with a real description of an end-to-end application combining a React frontend with a Java/Spring Boot backend.',
+      'An online marketplace designed to connect buyers and sellers in Afghanistan. The platform aims to simplify online shopping, product discovery, and local business transactions.',
     category: 'Full-Stack Applications',
-    technologies: ['React', 'Spring Boot', 'REST APIs', 'SQL'],
-    image: publicPath('/projects/fullstack-app.png'),
-    githubUrl: 'https://github.com/REPLACE_ME',
+    technologies: ['React', 'TypeScript', 'Spring Boot', 'REST APIs'],
+    image: publicPath('/projects/afghan-bazar.png'),
+    featured: true,
+  },
+  {
+    id: 'raha-restaurant',
+    title: 'Raha Restaurant Management System',
+    description:
+      'A restaurant management application designed to streamline restaurant operations, manage orders, organize menu items, and improve day-to-day business processes.',
+    category: 'Full-Stack Applications',
+    technologies: ['Java', 'Spring Boot', 'React', 'MySQL'],
+    image: publicPath('/projects/raha-restaurant.png'),
+    featured: true,
+  },
+  {
+    id: 'raha-food',
+    title: 'RahaFood – Food Ordering Platform',
+    description:
+      'A food ordering application that provides customers with a convenient way to explore food options, place orders, and manage their ordering experience.',
+    category: 'Full-Stack Applications',
+    technologies: ['React', 'TypeScript', 'Spring Boot', 'REST APIs'],
+    image: publicPath('/projects/raha-food.png'),
+    featured: true,
+  },
+  {
+    id: 'stock-ai',
+    title: 'StockAI – AI-Powered Stock Analysis',
+    description:
+      'An AI-focused stock market application designed to analyze stock market information and provide intelligent insights to support financial research and decision-making.',
+    category: 'React Applications',
+    technologies: ['React', 'TypeScript', 'Python', 'REST APIs'],
+    image: publicPath('/projects/stock-ai.png'),
+    featured: true,
+  },
+  {
+    id: 'karate-framework',
+    title: 'KarateFramework – API Automation Framework',
+    description:
+      'A reusable API test automation framework built with Karate. Designed to simplify REST API testing, support automated validations, and improve test organization and maintainability.',
+    category: 'Automation Frameworks',
+    technologies: ['Java', 'Karate', 'REST APIs', 'Maven'],
+    image: publicPath('/projects/karate-framework.png'),
     featured: false,
   },
   {
-    id: 'api-testing-suite',
-    title: 'API Testing and Validation Suite',
+    id: 'tek-bdd-framework',
+    title: 'TEK-BddFramework – BDD Automation Framework',
     description:
-      'PLACEHOLDER — Replace with a real description of an API testing project using Rest Assured, Postman, or Karate, including coverage and validation strategy.',
-    category: 'API Development',
-    technologies: ['Rest Assured', 'Postman', 'Karate', 'Java'],
-    image: publicPath('/projects/api-testing-suite.png'),
-    githubUrl: 'https://github.com/REPLACE_ME',
+      'A behavior-driven development (BDD) test automation framework designed to organize automated tests using readable scenarios, reusable components, and structured test execution.',
+    category: 'Automation Frameworks',
+    technologies: ['Java', 'Cucumber', 'Selenium', 'Maven'],
+    image: publicPath('/projects/tek-bdd-framework.png'),
     featured: false,
   },
   {
-    id: 'cicd-pipeline',
-    title: 'CI/CD Pipeline Setup',
+    id: 'spring-microservices',
+    title: 'Spring Microservices – Backend Architecture',
     description:
-      'PLACEHOLDER — Replace with a real description of a CI/CD pipeline built with Jenkins or GitHub Actions, including build, test, and deployment stages.',
-    category: 'DevOps Projects',
-    technologies: ['Jenkins', 'GitHub Actions', 'Maven'],
-    image: publicPath('/projects/cicd-pipeline.png'),
-    githubUrl: 'https://github.com/REPLACE_ME',
+      'A Java Spring Boot microservices project demonstrating modular backend development, service separation, REST API communication, and scalable application architecture.',
+    category: 'Spring Boot Applications',
+    technologies: ['Java', 'Spring Boot', 'Microservices', 'REST APIs'],
+    image: publicPath('/projects/spring-microservices.png'),
     featured: false,
   },
   {
-    id: 'java-console-app',
-    title: 'Java Console Application',
+    id: 'maskan',
+    title: 'Maskan – Property Management Platform',
     description:
-      'PLACEHOLDER — Replace with a real description of a core Java application demonstrating object-oriented design and problem solving.',
-    category: 'Java Applications',
-    technologies: ['Java'],
-    image: publicPath('/projects/java-console-app.png'),
-    githubUrl: 'https://github.com/REPLACE_ME',
+      'A real estate application designed to help users explore residential and commercial properties, browse property listings, and access property-related information.',
+    category: 'Full-Stack Applications',
+    technologies: ['React', 'TypeScript', 'Spring Boot', 'REST APIs'],
+    image: publicPath('/projects/maskan.png'),
     featured: false,
   },
 ]

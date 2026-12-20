@@ -10,13 +10,13 @@ export const education: EducationEntry[] = [
     id: 'regis',
     institution: 'Regis University',
     degree: 'M.S. in Software Engineering',
-    status: 'REPLACE_ME (e.g. In Progress / Completed Month Year)',
+    status: 'In Progress',
   },
   {
     id: 'szu',
     institution: 'Shaikh Zayed University',
     degree: 'B.S. in Computer Science',
-    status: 'REPLACE_ME (e.g. Completed Month Year)',
+    status: 'Completed',
   },
 ]
 
