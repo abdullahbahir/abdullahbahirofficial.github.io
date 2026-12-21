@@ -51,10 +51,7 @@ treating the site as production-ready:
 | ------------------------------------ | ---------------------------------------------------- |
 | Email, LinkedIn URL, GitHub URL, location | `src/config/site.ts`                          |
 | Resume PDF                             | Replace `public/resume-placeholder.pdf`, then update `resumePath` in `src/config/site.ts` |
-| Profile photo                          | Replace `public/profile-placeholder.png`, then update `profilePhoto` in `src/config/site.ts` |
-| Education completion dates             | `src/data/education.ts`                        |
 | Certifications                         | Add verified certifications to `src/data/education.ts` (`certifications` array) |
-| Real project details, screenshots, and repo links | `src/data/projects.ts` and `public/projects/` |
 | Open Graph / social preview image      | `public/og-image.png` (1200×630 recommended)   |
 | Canonical URLs (if the GitHub username changes) | `index.html`, `public/robots.txt`, `public/sitemap.xml` |
 

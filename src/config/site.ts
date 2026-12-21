@@ -18,7 +18,7 @@ export const site = {
   siteUrl: 'https://abdullahbahir.github.io/official',
 
   resumePath: publicPath('/resume-placeholder.pdf'),
-  profilePhoto: publicPath('/profile-placeholder.png'),
+  profilePhoto: publicPath('/profile.png'),
 
   shortIntro:
     'Software Engineer with experience building reliable applications and automation frameworks across the financial services industry. Focused on writing maintainable Java and TypeScript, designing resilient test automation, and shipping software through modern CI/CD pipelines.',

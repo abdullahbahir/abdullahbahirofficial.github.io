@@ -40,8 +40,7 @@ export function About() {
             <span className="bg-gradient-brand absolute -left-[41px] top-1 h-4 w-4 rounded-full ring-4 ring-white dark:ring-slate-950" />
             <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Career</h3>
             <p className="mt-1 text-slate-600 dark:text-slate-300">
-              Currently an Associate Software Engineer, previously a Test Automation Engineer. Full
-              history on the{' '}
+              Currently an Associate Software Engineer. Full history on the{' '}
               <a href="/experience" className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">
                 Experience page
               </a>
